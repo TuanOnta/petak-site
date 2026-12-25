@@ -14,11 +14,30 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [preact(), sitemap({ filter: (page) => !page.endsWith('/404/') })],
   image: { service: passthroughImageService() },
+  markdown: { syntaxHighlight: false },
   // Spaces between words and links stay, as in any other HTML.
   compressHTML: true,
   devToolbar: { enabled: false },
   server: { host: '127.0.0.1' },
-  // The fonts ship with the site. It asks nobody else for anything.
+  // The page asks no other site for anything, and with these rules a browser would not let it.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+      ],
+      // The drawings say in style attributes where their parts are and when they change.
+      styleDirective: {
+        resources: [
+          { resource: "'self'", kind: 'element' },
+          { resource: "'unsafe-inline'", kind: 'attribute' },
+        ],
+      },
+    },
+  },
   fonts: [
     {
       provider: fontProviders.local(),
