@@ -1,0 +1,40 @@
+---
+import { Changes } from '../parts/Changes';
+---
+
+<section class="field night" aria-labelledby="history-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="history-title">What changed before it failed?</h2>
+      <p class="lead">
+        A failure often starts with something new. petak remembers what was added, what moved, and who began to call
+        whom. Every tower is a day.
+      </p>
+    </div>
+    <Changes client:visible={{ rootMargin: '500px' }} />
+  </div>
+</section>
+
+<style>
+  .field {
+    padding-block: calc(var(--rhythm) * 0.5) calc(var(--rhythm) * 0.7);
+  }
+
+  .wrap {
+    grid-template-areas: "words" "city" "list";
+    gap: 32px;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    grid-area: words;
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template: "city words" auto "city list" 1fr / minmax(0, 7fr) minmax(0, 6fr);
+      gap: 40px clamp(32px, 5vw, 80px);
+    }
+  }
+</style>

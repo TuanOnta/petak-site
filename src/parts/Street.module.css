@@ -1,0 +1,147 @@
+.map {
+  grid-area: map;
+  min-width: 0;
+}
+
+.map figure {
+  margin-inline: auto;
+}
+
+@media (min-width: 1100px) {
+  .map figure {
+    margin-right: 0;
+  }
+}
+
+/* The staircase is higher than the diagonal that was there before it. Its room is kept, so that nothing jumps. */
+@media (max-width: 719px) {
+  .map {
+    min-height: 107vw;
+  }
+}
+
+.sheet {
+  grid-area: sheet;
+  padding: 22px 22px 24px;
+  border-radius: 20px;
+}
+
+.sheet table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: clip;
+}
+
+.sheet h3 {
+  padding: 0 4px 14px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.sheet thead th {
+  background: var(--sheet-head);
+  font-weight: 800;
+}
+
+.sheet :is(th, td) {
+  padding: 8px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sheet tbody th {
+  font-weight: 700;
+}
+
+.sheet tbody :is(th, td) {
+  border-top: 1px solid var(--sheet-head);
+  transition: background-color 120ms ease;
+}
+
+.sheet td:nth-child(n + 3) {
+  color: var(--sheet-muted);
+}
+
+.sheet tr[data-on] :is(th, td) {
+  background: var(--yellow);
+  color: var(--deep);
+}
+
+@media (min-width: 1100px) {
+  .map {
+    grid-row: 1 / 3;
+    grid-column: 1 / -1;
+  }
+
+  .sheet {
+    z-index: 1;
+    align-self: end;
+    width: max-content;
+    margin-bottom: -64px;
+    font-size: 0.9375rem;
+  }
+
+  .sheet :is(th, td) {
+    padding: 6px 12px;
+  }
+}
+
+/* Four columns do not fit on a phone, so every connection becomes a sentence. */
+@media (max-width: 599px) {
+  .sheet {
+    padding: 20px 14px 14px;
+  }
+
+  .sheet thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .sheet :is(table, tbody, tr) {
+    display: block;
+  }
+
+  .sheet tr {
+    padding: 10px 14px;
+  }
+
+  .sheet tr + tr {
+    border-top: 1px solid var(--sheet-head);
+  }
+
+  .sheet tbody :is(th, td) {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .sheet tr[data-on] {
+    background: var(--yellow);
+  }
+
+  .sheet tbody th::after {
+    font-weight: 500;
+    content: " calls ";
+  }
+
+  .sheet td:nth-child(2) {
+    font-weight: 700;
+  }
+
+  .sheet td:nth-child(2)::after {
+    white-space: pre;
+    content: "\A";
+  }
+
+  .sheet td:nth-child(3)::after {
+    content: ", ";
+  }
+
+  .sheet td:nth-child(n + 3) {
+    font-size: 0.875rem;
+  }
+}

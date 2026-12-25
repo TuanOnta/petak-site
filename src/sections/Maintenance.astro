@@ -1,0 +1,35 @@
+---
+import { Plan } from '../parts/Plan';
+---
+
+<section class="field light" aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="plan-title">Tell them before you take it down</h2>
+      <p class="lead">
+        For a maintenance, pick everything that will be away at the same time. petak shows who is affected, and writes
+        the message for them.
+      </p>
+    </div>
+    <Plan client:visible={{ rootMargin: '500px' }} />
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(36px, 4vw, 56px);
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .words {
+      grid-template-columns: 7fr 5fr;
+      gap: clamp(28px, 4vw, 64px);
+      align-items: end;
+    }
+  }
+</style>

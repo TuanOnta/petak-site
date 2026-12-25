@@ -1,0 +1,36 @@
+---
+import { Clues } from '../parts/Clues';
+---
+
+<section class="field night" aria-labelledby="clues-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="clues-title">What it cannot see, it asks</h2>
+      <p class="lead">
+        Kubernetes does not know which application calls which. petak collects clues, and you say which ones are right.
+        Until then, there is no line. A guess would be worse than a question.
+      </p>
+    </div>
+    <Clues client:visible={{ rootMargin: '500px' }} />
+  </div>
+</section>
+
+<style>
+  .wrap {
+    grid-template-areas: "words" "town" "sheet";
+    gap: 32px;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    grid-area: words;
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template: "words sheet" auto "town sheet" 1fr / minmax(0, 6fr) minmax(0, 6fr);
+      gap: 24px clamp(28px, 5vw, 80px);
+    }
+  }
+</style>

@@ -1,0 +1,123 @@
+.city {
+  grid-area: city;
+  align-self: center;
+  border-radius: 20px;
+}
+
+.city .drawing {
+  position: static;
+  display: block;
+  height: auto;
+  user-select: none;
+}
+
+.letter {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0.85;
+  text-anchor: middle;
+}
+
+.day {
+  cursor: pointer;
+}
+
+.floor {
+  fill: #7d67f8;
+}
+
+.day[data-on] > .floor {
+  fill: var(--yellow);
+}
+
+.area {
+  fill: transparent;
+}
+
+/* They grow out of the ground, one day after the other. */
+.tower {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    --top 160ms ease,
+    --left 160ms ease,
+    --right 160ms ease,
+    transform 480ms var(--quick);
+  transition-delay: 0ms, 0ms, 0ms, calc(var(--turn) * 16ms);
+}
+
+.city[data-down] .tower {
+  transform: scaleY(0);
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .day:hover:not([data-on]) > .floor {
+    fill: #ffffff;
+  }
+
+  .day:hover:not([data-on]) .tower {
+    --top: #ffffff;
+  }
+}
+
+/* As high as the busiest day, so that nothing below it moves. */
+.list {
+  display: grid;
+  gap: 16px;
+  grid-area: list;
+  align-content: start;
+}
+
+@media (min-width: 1000px) {
+  .list {
+    min-height: 380px;
+  }
+}
+
+.list ul {
+  overflow: clip;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--deep);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1px 14px;
+  align-items: center;
+  padding: 10px 18px;
+}
+
+.list li + li {
+  border-top: 1px solid var(--sheet-head);
+}
+
+.list svg {
+  grid-row: span 2;
+  color: var(--ground);
+}
+
+.text {
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.team {
+  grid-column: 2;
+  color: var(--sheet-muted);
+  font-size: 0.875rem;
+}
+
+.time {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  color: var(--sheet-muted);
+}
+
+.none {
+  color: var(--soft);
+}

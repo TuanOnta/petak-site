@@ -1,0 +1,50 @@
+---
+import { Affected } from '../parts/Affected';
+---
+
+<section class="field night" id="ask" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="team-title">Yellow is affected</h2>
+      <p class="lead">
+        This is the Payment team, and what it touches. Pick any building, and copy the names of everyone who has to
+        know.
+      </p>
+    </div>
+    <Affected client:visible={{ rootMargin: '600px' }} />
+  </div>
+</section>
+
+<style>
+  .field {
+    padding-bottom: calc(var(--rhythm) * 0.7);
+  }
+
+  .wrap {
+    grid-template-areas: "words" "map" "says" "message";
+    gap: 28px;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    grid-area: words;
+    align-content: start;
+  }
+
+  /* The map runs from the lower left to the upper right, so its other two corners are free, and the one below it. */
+  @media (min-width: 1100px) {
+    .wrap {
+      grid-template:
+        "words map" 1fr
+        "says message" auto
+        / minmax(0, 390px) minmax(0, 1fr);
+      gap: 0 48px;
+    }
+
+    .words {
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+</style>

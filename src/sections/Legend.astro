@@ -1,0 +1,83 @@
+---
+import { Sign, type SignName } from '../parts/Sign';
+
+const signs: { name: SignName; says: string; more: string }[] = [
+  { name: 'district', says: 'A district is a team', more: 'Everything it owns stands there.' },
+  { name: 'building', says: 'A building is a group', more: '96 identical pods are one building, not 96.' },
+  { name: 'line', says: 'A line is a dependency', more: 'It runs from who calls to what is called.' },
+  { name: 'affected', says: 'Yellow is affected', more: 'It needs something that has failed.' },
+  { name: 'nobody', says: 'Red has failed, or has no owner', more: 'Somebody has to look at it.' },
+  { name: 'tall', says: 'Tall holds up a lot', more: 'The taller it is, the more relies on it.' },
+];
+---
+
+<section class="field light" id="read" aria-labelledby="read-title">
+  <div class="wrap">
+    <h2 id="read-title">Six signs, and you can read it</h2>
+    <ul>
+      {
+        signs.map(({ name, says, more }) => (
+          <li>
+            <div class="sign">
+              <Sign name={name} title={says} />
+            </div>
+            <div>
+              <h3>{says}</h3>
+              <p>{more}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: clamp(104px, 30vw, 172px) 1fr;
+    gap: clamp(18px, 2vw, 26px);
+    align-items: center;
+  }
+
+  /* All plots stand on one line, however high the buildings on them are. */
+  .sign {
+    display: flex;
+    align-items: end;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1140px) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li {
+      grid-template-columns: 164px 1fr;
+      align-items: end;
+    }
+
+    li > div:last-child {
+      padding-bottom: 26px;
+    }
+  }
+</style>

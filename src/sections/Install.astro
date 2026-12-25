@@ -1,0 +1,170 @@
+---
+import home from '../assets/app-home.webp';
+import { INSTALL, REPO } from '../links';
+import { Copy } from '../parts/Copy';
+
+const steps = [
+  { run: `git clone ${REPO}.git`, does: 'Get the code, and open its folder' },
+  { run: 'just setup', does: 'Tools, and a local database' },
+  { run: 'just seed demo', does: 'The small company on this page' },
+  { run: 'just admin you@example.com', does: 'Your account. It asks for a password' },
+  { run: 'just dev', does: 'Then open http://127.0.0.1:5173' },
+];
+---
+
+<section class="field" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="install-title">Try it on your own machine</h2>
+      <p class="lead">
+        You need Docker, <a href="https://rustup.rs">Rust</a>, <a href="https://nodejs.org">Node.js</a> 22 or newer
+        with <a href="https://pnpm.io">pnpm</a>, and <a href="https://just.systems">just</a>.
+      </p>
+    </div>
+    <ol class="code">
+      {
+        steps.map(({ run, does }) => (
+          <li>
+            <code set:html={run.replaceAll(/(?<=\w)\//g, '/<wbr>')} />
+            <span class="does">{does}</span>
+            <Copy client:visible text={run} label={`Copy: ${run}`} small />
+          </li>
+        ))
+      }
+    </ol>
+    <div class="real">
+      <h3>Then run it for your own company</h3>
+      <p>
+        petak is one container next to a PostgreSQL database. About 2 CPUs and 4 GB of memory are enough for 200,000
+        assets. The guide explains how to start it, connect a cluster, load a file, back it up, and upgrade it.
+      </p>
+      <a class="button" href={INSTALL}>Read the install guide</a>
+    </div>
+    <figure>
+      <img
+        src={home.src}
+        width={home.width}
+        height={home.height}
+        loading="lazy"
+        decoding="async"
+        alt="The first page of petak. It asks “What are you looking into?”, shows three buildings to check first, and lists what changed recently."
+      />
+      <figcaption>This is what opens</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+  }
+
+  ol {
+    padding: clamp(10px, 1.6vw, 24px) clamp(8px, 1.4vw, 20px) clamp(10px, 1.6vw, 24px) clamp(18px, 3vw, 44px);
+    border-radius: 24px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    align-items: center;
+    padding-block: 10px;
+  }
+
+  li + li {
+    border-top: 1px solid var(--mid);
+  }
+
+  code {
+    font-size: clamp(0.875rem, 0.74rem + 0.62vw, 1.3125rem);
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .does {
+    grid-row: 2;
+    color: var(--outline);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  li :global(button) {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    place-items: center;
+    transition: background-color 160ms ease;
+  }
+
+  li :global(button[data-said="copied"]) {
+    color: var(--yellow);
+  }
+
+  .real {
+    display: grid;
+    gap: 14px;
+    align-content: center;
+    justify-items: start;
+  }
+
+  .real p {
+    max-width: 30em;
+    color: var(--soft);
+  }
+
+  .real .button {
+    margin-top: 10px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--outline);
+    border-radius: 16px;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    li :global(button:hover) {
+      background: var(--mid);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .words,
+    ol {
+      grid-column: 1 / -1;
+    }
+
+    li {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) auto;
+    }
+
+    .does,
+    li :global(button) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+</style>

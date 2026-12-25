@@ -1,0 +1,23 @@
+---
+import { Owners } from '../parts/Owners';
+---
+
+<section class="field nobody" aria-labelledby="owners">
+  <div class="wrap">
+    <Owners client:visible={{ rootMargin: '500px' }} />
+  </div>
+</section>
+
+<style>
+  /* The whole field has the colour of the ground that nobody owns, until every server has an owner. */
+  .nobody {
+    background: var(--nobody);
+    --muted: #f3d7ea;
+
+    transition: background-color 700ms ease;
+  }
+
+  .nobody:has([data-left="0"]) {
+    background: var(--ground);
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import { INSTALL } from '../links';
+import { Copy } from '../parts/Copy';
+import { Terminal } from '../parts/Terminal';
+
+const link = 'https://petak.example.com/open?q=payment-prod/payment-7d9f8b6c5d-x2x9k';
+const bot = `curl --header "Authorization: Bearer $PETAK_BOT_TOKEN" "https://petak.example.com/api/ask?q=redis-session"`;
+---
+
+<section class="field" id="terminal" aria-labelledby="terminal-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="terminal-title">It answers without the map, too</h2>
+      <p class="lead">
+        When the web app itself is what fails, the command line still answers. Give it a name, a pod that is long gone,
+        an address, or the whole line of a log.
+      </p>
+    </div>
+    <Terminal client:visible={{ rootMargin: '500px' }} />
+    <div class="ways">
+      <div>
+        <h3>In your alerts</h3>
+        <p>
+          Put this link into them. It opens the map of whatever the alert is about, so nobody has to search at night.
+        </p>
+        <div class="code">
+          <code set:text={link} />
+          <Copy client:visible text={link} label="Copy the link" small />
+        </div>
+      </div>
+      <div>
+        <h3>In your chat</h3>
+        <p>
+          A command in your chat, or a pipeline, gets the same text over HTTPS. Its token can ask this, and nothing
+          else.
+        </p>
+        <div class="code">
+          <code set:text={bot} />
+          <Copy client:visible text={bot} label="Copy the command" small />
+        </div>
+      </div>
+    </div>
+    <p class="more"><a href={INSTALL}>All of it is in the install guide</a></p>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(32px, 4vw, 52px);
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+  }
+
+  .ways {
+    display: grid;
+    gap: 36px;
+    margin-top: 12px;
+  }
+
+  .ways > div {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .ways p {
+    max-width: 32em;
+    color: var(--soft);
+  }
+
+  .code {
+    display: flex;
+    gap: 8px;
+    align-items: start;
+    margin-top: 6px;
+    padding: 8px 8px 8px 20px;
+  }
+
+  .code code {
+    flex: 1;
+    min-width: 0;
+    padding-block: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .code :global(button) {
+    display: grid;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    place-items: center;
+    transition: background-color 160ms ease;
+  }
+
+  .code :global(button[data-said="copied"]) {
+    color: var(--yellow);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .code :global(button:hover) {
+      background: var(--mid);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .ways {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 72px);
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+.map {
+  grid-area: map;
+  min-width: 0;
+}
+
+.map figure {
+  margin-inline: auto;
+}
+
+.says {
+  display: grid;
+  gap: 8px;
+  grid-area: says;
+  align-content: end;
+}
+
+.says h3 {
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.says em {
+  color: var(--coral-light);
+  font-style: normal;
+}
+
+.says p {
+  color: var(--soft);
+}
+
+/* What lands in the chat, word for word. */
+.message {
+  display: grid;
+  gap: 14px;
+  grid-area: message;
+  align-content: start;
+  justify-items: start;
+  padding: 22px 24px 24px;
+  border-radius: 20px;
+}
+
+.message ul {
+  display: grid;
+  gap: 6px;
+}
+
+.first,
+.message strong {
+  font-weight: 800;
+}
+
+.message li {
+  line-height: 1.35;
+}
+
+@media (min-width: 1100px) {
+  /* Wider than its column, because its left corner is free of words. */
+  .map {
+    margin: 28px 0 0 -250px;
+  }
+
+  .map figure {
+    margin-inline: auto 0;
+  }
+
+  .says {
+    z-index: 1;
+    padding-bottom: 8px;
+  }
+
+  .message {
+    z-index: 1;
+    justify-self: end;
+    width: min(100%, 500px);
+    min-height: 290px;
+    margin-top: -118px;
+  }
+}

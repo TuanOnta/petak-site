@@ -1,0 +1,68 @@
+---
+import { INSTALL, LICENSE, REPO, SITE_REPO } from '../links';
+---
+
+<footer class="night">
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href={REPO}>Code</a>
+      <a href={INSTALL}>Install guide</a>
+      <a href={LICENSE}>License</a>
+      <a href={SITE_REPO}>Code of this page</a>
+    </nav>
+    <p>
+      The company on this page does not exist, and everything it runs is made up. The drawings come from the same engine
+      as in petak. This page sets no cookies, and asks no other site for anything.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: clamp(40px, 5vw, 64px) var(--edge);
+  }
+
+  .wrap {
+    display: grid;
+    gap: 24px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-inline: -12px;
+  }
+
+  a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  p {
+    max-width: 44em;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      background: var(--mid);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: auto 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    p {
+      justify-self: end;
+    }
+  }
+</style>

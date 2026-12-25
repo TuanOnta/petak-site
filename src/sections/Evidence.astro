@@ -1,0 +1,42 @@
+---
+import { Street } from '../parts/Street';
+---
+
+<section class="field" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="evidence-title">Every line has a reason</h2>
+      <p class="lead">
+        mobile-edge reaches pg-transactions on two ways, nine steps each. For every step, petak says how it knows. Both
+        ways run through merchant-gw, so a failure there cuts them.
+      </p>
+    </div>
+    <Street client:visible={{ rootMargin: '600px' }} />
+  </div>
+</section>
+
+<style>
+  .wrap {
+    grid-template-areas: "words" "map" "sheet";
+    gap: 32px;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    grid-area: words;
+    align-content: start;
+  }
+
+  /* The street runs from the upper left to the lower right. So the corners above and below it are free. */
+  @media (min-width: 1100px) {
+    .wrap {
+      grid-template: ". words" auto "sheet ." 1fr / minmax(0, 7fr) minmax(0, 6fr);
+      gap: 0;
+    }
+
+    .words {
+      z-index: 1;
+    }
+  }
+</style>

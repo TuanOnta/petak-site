@@ -1,0 +1,41 @@
+---
+import { Pods } from '../parts/Pods';
+---
+
+<section class="field" aria-labelledby="group-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="group-title">96 pods are one building</h2>
+      <p class="lead">
+        Kubernetes lists every pod of payment. They all do the same, so petak puts them together and writes ×96 on it.
+      </p>
+      <p class="lead">
+        A map of a team never has more than 40 buildings. When a team runs more, similar ones share one.
+      </p>
+    </div>
+    <Pods client:visible={{ rootMargin: '500px' }} />
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: 40px;
+  }
+
+  .words {
+    display: grid;
+    gap: 22px;
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(40px, 5vw, 88px);
+      align-items: center;
+    }
+
+    h2 {
+      font-size: clamp(3rem, 5.6vw, 5.5rem);
+    }
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+import { COLLECTOR } from '../links';
+
+/** The rules of the ClusterRole in `petak-collector.yaml`, word for word. */
+const rules = [
+  ['""', 'namespaces, nodes, persistentvolumeclaims, pods, services'],
+  ['apps', 'daemonsets, deployments, replicasets, statefulsets'],
+  ['batch', 'cronjobs, jobs'],
+  ['discovery.k8s.io', 'endpointslices'],
+  ['networking.k8s.io', 'ingresses, networkpolicies'],
+  ['gateway.networking.k8s.io', 'gateways, httproutes'],
+];
+---
+
+<section class="field light" aria-labelledby="reading-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="reading-title">It looks, and never touches</h2>
+      <p class="lead">
+        This is every permission that petak asks for in your cluster. It can get, list, and watch.
+        <strong>Secrets are not on the list.</strong>
+      </p>
+      <p><a href={COLLECTOR}>Read the whole file</a></p>
+    </div>
+    <pre class="code"><code><span>rules:</span>{
+        rules.map(([group, resources]) => (
+          <>
+            <span style="--in: 2ch">{`- apiGroups: [${group}]`}</span>
+            <span style="--in: 4ch">{`resources: [${resources}]`}</span>
+            <span style="--in: 4ch">
+              verbs: <mark>[get, list, watch]</mark>
+            </span>
+          </>
+        ))
+      }</code></pre>
+    <dl>
+      <div>
+        <dt>Nothing private is stored</dt>
+        <dd>No environment variables, no arguments, no annotations, and nothing from inside a ConfigMap.</dd>
+      </div>
+      <div>
+        <dt>It stays with you</dt>
+        <dd>One container and a PostgreSQL database, on your own servers. The web app asks no other site for anything.</dd>
+      </div>
+      <div>
+        <dt>Not everything is a cluster</dt>
+        <dd>Old servers and databases come from a CSV file. petak finds out by itself which Service leads to them.</dd>
+      </div>
+      <div>
+        <dt>“Unknown” is an answer</dt>
+        <dd>When petak does not know who owns something, it says so. It never makes up an owner or a line.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(36px, 5vw, 64px);
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    align-content: center;
+  }
+
+  .words a {
+    font-weight: 800;
+  }
+
+  pre {
+    min-width: 0;
+    white-space: normal;
+    padding: clamp(20px, 2.6vw, 36px);
+    font-size: clamp(0.8125rem, 0.66rem + 0.36vw, 0.9375rem);
+  }
+
+  /* A long line goes on below its own start, so that the levels stay clear. */
+  pre span {
+    display: block;
+    padding-left: calc(var(--in, 0ch) + 2ch);
+    text-indent: -2ch;
+  }
+
+  mark {
+    background: none;
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  dl {
+    display: grid;
+    gap: 28px clamp(28px, 4vw, 56px);
+  }
+
+  dt {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  dd {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    dl {
+      grid-template-columns: repeat(4, 1fr);
+      grid-column: 1 / -1;
+    }
+  }
+</style>

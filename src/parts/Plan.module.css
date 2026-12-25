@@ -1,0 +1,111 @@
+.plan {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.picture {
+  min-width: 0;
+}
+
+.picture figure {
+  --sign: clamp(12px, 1.8cqw, 15px);
+
+  margin-inline: auto;
+}
+
+.side {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.away {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Red, because in this plan they are what fails. */
+.away li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--coral);
+  font-weight: 800;
+}
+
+.away button {
+  display: grid;
+  width: 40px;
+  height: 46px;
+  margin: 0 -14px 0 -4px;
+  border-radius: 12px;
+  place-items: center;
+}
+
+.away .add {
+  border: 2px dashed var(--outline);
+  background: none;
+  color: var(--ground);
+}
+
+.add select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.add:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* What lands in the chat, word for word. */
+.message {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  width: 100%;
+  min-height: 15.5em;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: var(--paper);
+  line-height: 1.38;
+}
+
+.first {
+  font-weight: 800;
+}
+
+.message p {
+  overflow-wrap: anywhere;
+}
+
+.message strong {
+  font-weight: 800;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .away button:hover {
+    background: #ffffff70;
+  }
+
+  .add:hover {
+    background: var(--sheet-head);
+  }
+}
+
+@media (min-width: 1000px) {
+  .plan {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4vw, 64px);
+  }
+}

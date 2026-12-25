@@ -1,0 +1,80 @@
+---
+import { LICENSE } from '../links';
+---
+
+<section class="field night" aria-labelledby="notes-title">
+  <div class="wrap">
+    <h2 id="notes-title">Before you install it</h2>
+    <dl>
+      <div>
+        <dt>Is it finished?</dt>
+        <dd>
+          No. This is an early version. It works and it is tested, but no real company has used it yet. Back up its
+          database.
+        </dd>
+      </div>
+      <div>
+        <dt>Does it find every connection by itself?</dt>
+        <dd>
+          No. It reads Services, Ingresses, and network policies. What an application calls, a person or a CSV file has
+          to say. Live traffic data is planned for later.
+        </dd>
+      </div>
+      <div>
+        <dt>Do I need Kubernetes?</dt>
+        <dd>No. A CSV file with a name and a type in every row is enough to start.</dd>
+      </div>
+      <div>
+        <dt>What about several clusters?</dt>
+        <dd>
+          petak keeps them apart, even when they run the same names. It always says which one it means, or shows only
+          one of them.
+        </dd>
+      </div>
+      <div>
+        <dt>Does it work on a phone?</dt>
+        <dd>This page does. petak itself needs a laptop, or a larger screen.</dd>
+      </div>
+      <div>
+        <dt>What does it cost?</dt>
+        <dd>Nothing. It is open source, under the <a href={LICENSE}>Apache License 2.0</a>.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(36px, 4vw, 56px);
+  }
+
+  dl {
+    display: grid;
+    gap: 32px clamp(32px, 5vw, 80px);
+  }
+
+  dt {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  dd {
+    max-width: 34em;
+    margin-top: 8px;
+    color: var(--soft);
+  }
+
+  @media (min-width: 760px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template-columns: 4fr 8fr;
+    }
+  }
+</style>

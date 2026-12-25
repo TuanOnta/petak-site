@@ -1,0 +1,142 @@
+.picture {
+  grid-area: town;
+  min-width: 0;
+}
+
+.picture figure {
+  --sign: clamp(12px, 2.25cqw, 14px);
+
+  margin-inline: auto;
+}
+
+.sheet {
+  display: grid;
+  gap: 16px;
+  grid-area: sheet;
+  align-content: start;
+  align-self: start;
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.known {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 5px;
+  background: var(--sheet-head);
+  overflow: clip;
+}
+
+.bar::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: var(--ground);
+  content: "";
+  transform: translateX(calc((var(--share) - 1) * 100%));
+  transition: transform 420ms var(--quick);
+}
+
+.sheet > ul {
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.sheet > ul > li {
+  display: grid;
+  grid-template-columns: minmax(7.4em, 1fr) 3fr;
+  gap: 8px 14px;
+  align-items: start;
+  padding: 10px 16px;
+}
+
+.sheet > ul > li + li {
+  border-top: 1px solid var(--sheet-head);
+}
+
+.sheet > ul > li > p {
+  padding-top: 7px;
+}
+
+.sheet strong {
+  font-weight: 800;
+}
+
+.sheet li li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.sheet li li + li {
+  margin-top: 6px;
+}
+
+.sheet li span {
+  color: var(--sheet-muted);
+  font-size: 0.875rem;
+}
+
+/* A clue is only a clue, so its border is dashed. Once somebody has said yes, it is a fact. */
+.sheet button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px 0 11px;
+  border: 2px dashed var(--outline);
+  border-radius: 20px;
+  color: var(--ground);
+  font-weight: 700;
+  transition:
+    transform 140ms var(--quick),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sheet button:active {
+  transform: scale(0.97);
+}
+
+.sheet button[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--sheet-head);
+  background: var(--sheet-head);
+  color: var(--deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheet button:hover {
+    background: var(--sheet);
+  }
+
+  .sheet button[aria-pressed="true"]:hover {
+    border-color: var(--outline);
+    background: var(--sheet-head);
+  }
+}
+
+@media (max-width: 599px) {
+  .sheet {
+    padding: 20px 14px 14px;
+  }
+
+  .sheet > ul > li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sheet > ul > li > p {
+    padding-top: 0;
+  }
+}

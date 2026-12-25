@@ -1,0 +1,150 @@
+.owners {
+  display: grid;
+  gap: 36px;
+}
+
+.words {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.picture figure {
+  margin-inline: auto;
+}
+
+.rows {
+  align-self: end;
+  padding: 10px;
+  border-radius: 20px;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.rows li + li {
+  margin-top: 6px;
+}
+
+.rows svg {
+  align-self: start;
+  margin-top: 2px;
+  color: #c4291a;
+  transition: color 200ms ease;
+}
+
+.rows [data-done] svg {
+  color: var(--ground);
+}
+
+.name strong {
+  display: block;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.name span,
+.clue {
+  color: var(--sheet-muted);
+}
+
+.clue {
+  grid-column: 2;
+}
+
+.choose {
+  display: flex;
+  gap: 8px;
+  grid-column: 2;
+}
+
+.choose select {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 38px 0 14px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background:
+    var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c0f70' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5l5-5'/%3E%3C/svg%3E")
+    right 12px center / 18px no-repeat;
+  font-weight: 700;
+  appearance: none;
+}
+
+.choose select:disabled {
+  border-color: var(--sheet-head);
+  background-image: none;
+  color: var(--deep);
+  opacity: 1;
+}
+
+.choose button {
+  min-width: 92px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--ground);
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  transition:
+    transform 140ms var(--quick),
+    background-color 160ms ease;
+}
+
+.choose button:active {
+  transform: scale(0.97);
+}
+
+.rows [data-done] button {
+  background: var(--sheet-head);
+  color: var(--deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choose button:hover {
+    background: var(--mid);
+  }
+
+  .rows [data-done] button:hover {
+    background: var(--outline);
+  }
+}
+
+@media (min-width: 760px) {
+  .rows li {
+    grid-template-columns: auto minmax(0, 5fr) minmax(0, 4fr) minmax(250px, 6fr);
+  }
+
+  .clue,
+  .choose {
+    grid-column: auto;
+  }
+}
+
+/* The towers stand next to the heading, and the list lies in front of both. */
+@media (min-width: 1100px) {
+  .owners {
+    grid-template-columns: 6fr 7fr;
+    gap: 0 clamp(32px, 5vw, 80px);
+  }
+
+  .words {
+    align-self: center;
+  }
+
+  .rows {
+    z-index: 1;
+    grid-column: 1 / -1;
+    margin-top: -18px;
+  }
+}
