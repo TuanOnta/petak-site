@@ -1,0 +1,60 @@
+---
+const more = [
+  [
+    'Weak spots',
+    'show where one failure is enough, because there is no second one, or because all of them share a host.',
+  ],
+  ['Notes', 'say what to do when something fails, with a link to the runbook.'],
+  ['Search', 'opens with Ctrl K on every page, and leads to any asset, team, or page.'],
+  ['Rules', 'give new assets their owner. petak drafts them from your labels, and you check them.'],
+  ['Several clusters', 'stay apart. petak says which one it means, or shows only one of them.'],
+  ['Old facts', 'are marked as old. petak warns you when a source has stopped sending.'],
+  ['Pictures', 'of a map go straight into your chat.'],
+  ['Lists', 'can all be saved as a CSV file.'],
+];
+---
+
+<section class="field" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">What else it does</h2>
+    <ul>
+      {
+        more.map(([name, does]) => (
+          <li>
+            <strong>{name}</strong> {does}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: clamp(36px, 4vw, 56px);
+  }
+
+  ul {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px) clamp(32px, 6vw, 96px);
+  }
+
+  li {
+    max-width: 27em;
+    color: var(--soft);
+    font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.4375rem);
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+
+  strong {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  @media (min-width: 760px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

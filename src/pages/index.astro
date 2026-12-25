@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import { REPO } from '../links';
 import Elsewhere from '../sections/Elsewhere.astro';
 import Evidence from '../sections/Evidence.astro';
 import Footer from '../sections/Footer.astro';
@@ -10,20 +11,40 @@ import History from '../sections/History.astro';
 import Install from '../sections/Install.astro';
 import Legend from '../sections/Legend.astro';
 import Maintenance from '../sections/Maintenance.astro';
+import More from '../sections/More.astro';
 import Name from '../sections/Name.astro';
 import Nobody from '../sections/Nobody.astro';
 import Notes from '../sections/Notes.astro';
 import Questions from '../sections/Questions.astro';
 import Reading from '../sections/Reading.astro';
 import Team from '../sections/Team.astro';
+
+const description =
+  'petak is a self-hosted map of your infrastructure. It shows what you run, who owns it, and what is affected when it fails.';
+
+/** The same for search engines. */
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'petak',
+  description,
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  sameAs: REPO,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Linux',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+};
 ---
 
 <Page
   title="petak: when it fails, know who to call"
-  description="petak is a self-hosted map of your infrastructure. It shows what you run, who owns it, and what is affected when it fails."
+  description={description}
 >
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(about)} />
   <Header />
-  <main>
+  <main id="content" tabindex="-1">
     <Hero />
     <Legend />
     <Group />
@@ -34,6 +55,7 @@ import Team from '../sections/Team.astro';
     <Maintenance />
     <Elsewhere />
     <Questions />
+    <More />
     <Reading />
     <Install />
     <Notes />
