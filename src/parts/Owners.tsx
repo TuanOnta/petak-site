@@ -68,8 +68,9 @@ export const Owners = () => {
           {heading}
         </h2>
         <p class="lead">
-          Red means that somebody has to look at it. There is only one of each, and hundreds of assets rely on them.
-          petak finds a clue, and the decision is yours.
+          {left > 0
+            ? 'Red means that somebody has to look at it. There is only one of each, and hundreds of assets rely on them. petak finds a clue, and the decision is yours.'
+            : 'Now there is somebody to call for each of them. What you decide stays, whatever a cluster or a file says later.'}
         </p>
       </div>
       <div class={styles.picture}>

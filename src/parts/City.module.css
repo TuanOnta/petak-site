@@ -60,6 +60,13 @@
   outline-offset: 3px;
 }
 
+/* Next to it stands the name of a district. */
+@media (min-width: 1180px) {
+  .sentence {
+    max-width: min(17.2em, 39vw);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .pick:hover {
     background: #ffffff;
