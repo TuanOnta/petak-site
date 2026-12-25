@@ -13,6 +13,9 @@ import { Icon } from './Icon';
 /** The first failure starts by itself, so that everyone sees what this is about. */
 const FIRST = 'legacy-fraud-vm';
 
+/** A number and its word stay on one line. */
+const together = (text: string): string => text.replace(' ', '\u00a0');
+
 const scene = compose(cityScene(), { width: 4000, height: 4000, most: 1 });
 
 const choices = DISTRICTS.map(({ id, name }) => ({
@@ -77,8 +80,8 @@ export const City = () => {
               'nothing else is affected.'
             ) : (
               <>
-                <em>{count(impact.assets, 'asset')}</em> in {count(teams, 'team')} {impact.assets === 1 ? 'is' : 'are'}{' '}
-                affected. Call {listed(owners)}.
+                <em>{count(impact.assets, 'asset')}</em> in {together(count(teams, 'team'))}{' '}
+                {impact.assets === 1 ? 'is' : 'are'} affected. Call {listed(owners)}.
               </>
             )}
           </span>

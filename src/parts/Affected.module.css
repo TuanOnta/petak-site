@@ -7,6 +7,13 @@
   margin-inline: auto;
 }
 
+/* The map for phones is not exactly as high as the one that was there before it. Its room is kept. */
+@media (max-width: 719px) {
+  .map {
+    min-height: max(58vw, 220px);
+  }
+}
+
 .says {
   display: grid;
   gap: 8px;

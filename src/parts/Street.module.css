@@ -16,7 +16,7 @@
 /* The staircase is higher than the diagonal that was there before it. Its room is kept, so that nothing jumps. */
 @media (max-width: 719px) {
   .map {
-    min-height: 107vw;
+    min-height: 110vw;
   }
 }
 

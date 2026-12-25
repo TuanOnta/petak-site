@@ -11,7 +11,8 @@ import { Affected } from '../parts/Affected';
         know.
       </p>
     </div>
-    <Affected client:visible={{ rootMargin: '600px' }} />
+    {/* A phone gets another map than the one in the file, so this one does not wait until somebody is near. */}
+    <Affected client:idle />
   </div>
 </section>
 

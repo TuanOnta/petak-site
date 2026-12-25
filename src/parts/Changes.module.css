@@ -70,7 +70,7 @@
   align-content: start;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1100px) {
   .list {
     min-height: 380px;
   }

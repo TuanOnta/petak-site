@@ -11,7 +11,8 @@ import { Street } from '../parts/Street';
         ways run through merchant-gw, so a failure there cuts them.
       </p>
     </div>
-    <Street client:visible={{ rootMargin: '600px' }} />
+    {/* A phone gets another map than the one in the file, so this one does not wait until somebody is near. */}
+    <Street client:idle />
   </div>
 </section>
 
