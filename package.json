@@ -1,0 +1,42 @@
+{
+  "name": "petak-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The website of petak, a self-hosted map of your infrastructure.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "types": "astro check",
+    "lint": "biome ci .",
+    "fix": "biome check --write .",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm types && pnpm test",
+    "e2e": "astro build && playwright test",
+    "picture": "node scripts/picture.mjs",
+    "publish-site": "node scripts/publish.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource-variable/red-hat-mono": "^5.3.1",
+    "astro": "^7.5.3",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
