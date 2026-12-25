@@ -36,7 +36,7 @@ export const Street = () => {
         <Picture
           scene={scene}
           looks={looks}
-          title="Two ways lead from mobile-edge to pg-transactions. Each one has nine steps."
+          title="Two routes lead from mobile-edge to pg-transactions. Each one has nine steps."
         />
       </div>
       <div class={`light ${styles.sheet}`}>

@@ -38,11 +38,12 @@ import { REPO } from '../links';
     background: #ffffff;
     color: var(--deep);
     font-weight: 800;
-    transform: translateY(-100px);
   }
 
-  .skip:focus {
-    transform: none;
+  /* Only somebody who walks through the page with the Tab key ever sees it. */
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 
   /* It stays, so that the way to the code is never far. */

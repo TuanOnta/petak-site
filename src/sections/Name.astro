@@ -8,8 +8,8 @@ import { Word } from '../parts/Word';
     <h2 id="name-title" class="unseen">The name</h2>
     <div class="plots"><Word /></div>
     <p class="says">
-      <strong tabindex="0" data-word="petak">petak</strong> is Indonesian for a plot of land. Its first four letters,
-      <strong tabindex="0" data-word="peta">peta</strong>, mean map.
+      <strong data-word="petak">petak</strong> (peh-tahk) is Indonesian for a plot of land. Its first four letters,
+      <strong data-word="peta">peta</strong>, mean map.
     </p>
     <p class="actions">
       <a class="button" href="#install">Install petak</a>
@@ -66,8 +66,8 @@ import { Word } from '../parts/Word';
   }
 
   /* Whoever points at a word sees which letters it is. */
-  .wrap:has([data-word="petak"]:is(:hover, :focus)) :global(svg > g),
-  .wrap:has([data-word="peta"]:is(:hover, :focus)) :global(svg > g:nth-child(-n + 4)) {
+  .wrap:has([data-word="petak"]:hover) :global(svg > g),
+  .wrap:has([data-word="peta"]:hover) :global(svg > g:nth-child(-n + 4)) {
     --top: #9c89ff;
   }
 </style>

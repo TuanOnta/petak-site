@@ -68,7 +68,7 @@ export const Owners = () => {
           {heading}
         </h2>
         <p class="lead">
-          Red means that somebody has to look at it. Each of these exists only once, and hundreds of assets rely on it.
+          Red means that somebody has to look at it. There is only one of each, and hundreds of assets rely on them.
           petak finds a clue, and the decision is yours.
         </p>
       </div>
