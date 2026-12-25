@@ -14,8 +14,6 @@ import { Icon } from './Icon';
 import { Names } from './Names';
 import styles from './Plan.module.css';
 
-const MOST = 5;
-
 const city = cityScene();
 const scene = compose(
   // Here the city stands on paper, so it brings its ground along.
@@ -31,7 +29,7 @@ export const Plan = () => {
     return { ...all, grounds: new Map([...(all.grounds ?? []), ['plate', 'plate' as const]]) };
   }, [impact]);
   const toggle = (name: string) =>
-    setAway((old) => (old.includes(name) ? old.filter((one) => one !== name) : [...old, name].slice(-MOST)));
+    setAway((old) => (old.includes(name) ? old.filter((one) => one !== name) : [...old, name]));
   const teams = impact ? teamsToCall(impact) : 0;
   const lines = impact ? plannedMessage(impact).split('\n') : [];
   return (

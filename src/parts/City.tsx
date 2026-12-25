@@ -1,6 +1,6 @@
 // The city at the top of the page. Pick anything, and see who is affected when it fails.
 
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Picture } from '../city/Picture';
 import { compose } from '../city/scene';
 import { cityLooks, cityScene, mainOf } from '../company/city';
@@ -24,6 +24,15 @@ const choices = DISTRICTS.map(({ id, name }) => ({
   groups: GROUPS.filter((group) => homeOf(group.name) === id).map((group) => group.name),
 }));
 
+const CHOICE = 'what-fails';
+
+/** What somebody has chosen before the script of this part was there. Preact puts the first choice back when it starts. */
+const chosenBefore = (): string => {
+  if (typeof document === 'undefined') return FIRST;
+  const choice = document.getElementById(CHOICE);
+  return choice instanceof HTMLSelectElement ? choice.value : FIRST;
+};
+
 export const City = () => {
   const [failing, setFailing] = useState(FIRST);
   // The way in is only shown once. From the first choice on, the colours change at once.
@@ -34,6 +43,11 @@ export const City = () => {
     setIsNew(false);
     setFailing(name);
   };
+  const early = useRef<string | undefined>(undefined);
+  early.current ??= chosenBefore();
+  useEffect(() => {
+    if (early.current && early.current !== FIRST) fail(early.current);
+  }, []);
   const teams = teamsToCall(impact);
   const owners = impact.teams.flatMap((one) => teamOf(one.team)?.name ?? []);
   return (
@@ -58,6 +72,7 @@ export const City = () => {
             <span aria-hidden="true">{failing}</span>
             <Icon name="down" size={22} />
             <select
+              id={CHOICE}
               aria-label="What fails"
               autocomplete="off"
               value={failing}

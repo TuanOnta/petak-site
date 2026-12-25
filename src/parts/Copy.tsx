@@ -27,9 +27,10 @@ export const Copy = ({ text, label, small = false, ...rest }: Props) => {
     }
   };
   const words = said === 'copied' ? 'Copied' : said === 'failed' ? 'Could not copy' : label;
+  const icon = said === 'copied' ? 'check' : said === 'failed' ? 'close' : 'copy';
   return (
     <button type="button" {...rest} data-said={said} aria-label={small ? label : undefined} onClick={copy}>
-      <Icon name={said === 'copied' ? 'check' : 'copy'} />
+      <Icon name={icon} />
       {small ? (
         <span class="unseen" role="status">
           {said && words}
