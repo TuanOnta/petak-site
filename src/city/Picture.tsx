@@ -46,6 +46,7 @@ const Wire = ({ id, d, width, look }: { id: string; d: string; width: number; lo
       data-line={id}
       data-faint={look?.faint}
       data-against={look?.against}
+      data-step={look?.step}
       style={{
         '--flow': look?.flow === undefined ? '#fff' : `var(--flow-${look.flow % FLOWS})`,
         '--step': look?.step,
@@ -159,6 +160,19 @@ export const Picture = ({ scene, looks, title, onPick, nameOf, rise = false, chi
               <Wire key={line.id} {...line} look={looks.lines?.get(line.id)} />
             ))}
         </g>
+        {scene.buildings
+          .filter(({ id }) => looks.buildings?.get(id)?.starts)
+          .map(({ id, floor, size }) => (
+            // A circle on the ground is an ellipse in the picture.
+            <ellipse
+              key={`ring ${id}`}
+              class={styles.ring}
+              cx={floor.x}
+              cy={floor.y}
+              rx={size * 1.9 * Math.SQRT2 * 0.866}
+              ry={size * 1.9 * Math.SQRT2 * 0.5}
+            />
+          ))}
         {scene.buildings.map(({ id, parts, icon }, turn) => {
           const look = looks.buildings?.get(id);
           return (

@@ -10,6 +10,8 @@ export interface BuildingLook {
   readonly step?: number | undefined;
   /** It hops once, after so many others. */
   readonly hop?: number | undefined;
+  /** A ring runs away from it once, because this is where the failure starts. */
+  readonly starts?: boolean | undefined;
 }
 
 export interface LineLook {

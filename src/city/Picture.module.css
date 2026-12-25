@@ -142,7 +142,37 @@
 }
 
 .wire[data-against] > .run {
-  animation-direction: reverse;
+  animation-direction: reverse, normal;
+}
+
+/* The dashes start when the line has lit up. */
+.wire[data-step] > .run {
+  animation:
+    run 800ms linear infinite,
+    appear 200ms ease backwards;
+  animation-delay: 0ms, calc(var(--wait, 0ms) + (var(--step) + 1) * var(--beat));
+}
+
+.wire[data-step][data-against] > .run {
+  animation-direction: reverse, normal;
+}
+
+/* Where the failure starts. */
+.ring {
+  opacity: 0;
+  stroke: var(--coral);
+  stroke-width: 6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 900ms ease-out;
+  animation-delay: calc(var(--wait, 0ms) * 0.85);
+}
+
+@keyframes ring {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
 }
 
 @keyframes run {
@@ -431,6 +461,6 @@ button.label::after {
   transition: none;
 }
 
-:global(:root[data-by="keyboard"]) .picture:not(.rise) :is(.building, .label, .spread) {
+:global(:root[data-by="keyboard"]) .picture:not(.rise) :is(.building, .label, .spread, .ring) {
   animation: none;
 }

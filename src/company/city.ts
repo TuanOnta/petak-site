@@ -142,7 +142,7 @@ export const cityLooks = (impact: Impact | undefined): Looks => {
 
   const buildings = CITY.flatMap((district) =>
     district.buildings.map(({ id }): [string, BuildingLook] => {
-      if (failing.has(id)) return [id, { state: 'failed' }];
+      if (failing.has(id)) return [id, { state: 'failed', starts: true }];
       if (types.has(id)) return [id, { state: 'affected', step: teams.get(district.id)?.distance }];
       return [id, { state: district.id === NOBODY && !impact ? 'failed' : 'normal' }];
     }),

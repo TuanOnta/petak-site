@@ -76,7 +76,9 @@ export const impactLooks = (map: StoredMap, impact: Impact): Looks => {
   const stepOf = (name: string) => (stateOf(name) === 'affected' ? steps.get(name) : undefined);
   return {
     grounds,
-    buildings: new Map(names.map((name) => [name, { state: stateOf(name), step: stepOf(name) }])),
+    buildings: new Map(
+      names.map((name) => [name, { state: stateOf(name), step: stepOf(name), starts: impact.starts.includes(name) }]),
+    ),
     lines: new Map(
       map.lines.map((line): [string, LineLook] => {
         const { from, to, flow } = line;

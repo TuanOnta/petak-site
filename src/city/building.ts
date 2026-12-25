@@ -14,7 +14,14 @@ export interface DrawnBuilding {
 }
 
 /** The thin layers between the floors of a store are as dark as its right side, on all sides. */
-const inShade = (parts: readonly Part[]): Part[] => parts.map(({ d }) => ({ d, face: 'side', turn: 100 }));
+const inShade = (parts: readonly Part[]): Part => ({ d: parts.map(({ d }) => d).join(''), face: 'side', turn: 100 });
+
+/** Sides that look the same way have the same colour, so all floors share them. */
+const together = (sides: readonly Part[]): Part[] => {
+  const byTurn = new Map<number, string>();
+  for (const { d, turn = 0 } of sides) byTurn.set(turn, (byTurn.get(turn) ?? '') + d);
+  return [...byTurn].map(([turn, d]) => ({ d, face: 'side', turn }));
+};
 
 /** One building. `x` and `y` are its back corner, and `size` is the length of a side. */
 export const drawBuilding = (shape: Shape, x: number, y: number, size: number, height: number): DrawnBuilding => {
@@ -55,10 +62,12 @@ export const drawBuilding = (shape: Shape, x: number, y: number, size: number, h
       const round = shape === 'db';
       const wide = round ? ring(cx, cy, size * 0.52, 28) : box(x, y, size, size);
       const thin = round ? ring(cx, cy, size * 0.45, 28) : box(x + 5, y + 5, size - 10, size - 10);
+      const sides: Part[] = [];
       for (let i = 0; i < layers; i++) {
-        if (i > 0) parts.push(...inShade(solid(thin, SLAB + i * each - 5, 5)));
-        parts.push(...solid(wide, SLAB + i * each, each - 5));
+        if (i > 0) parts.push(inShade(solid(thin, SLAB + i * each - 5, 5)));
+        for (const part of solid(wide, SLAB + i * each, each - 5)) (part.face === 'side' ? sides : parts).push(part);
       }
+      parts.push(...together(sides));
       top = height - 5;
       break;
     }

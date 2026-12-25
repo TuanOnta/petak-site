@@ -91,6 +91,9 @@ export interface Scene {
     readonly icon: { readonly d: string; readonly transform: string } | null;
     /** The middle of the roof, in pixels. */
     readonly roof: Point;
+    /** The middle of the floor, in the units of the picture, and the length of a side. */
+    readonly floor: Point;
+    readonly size: number;
   }[];
   readonly labels: readonly Label[];
   readonly signs: readonly SignItem[];
@@ -220,6 +223,8 @@ export const compose = (input: SceneInput, room: Room): Scene => {
       parts: building.parts,
       icon: building.icon ? { d: item.icon, transform: building.icon } : null,
       roof: onScreen(roofs.get(item.id) ?? { x: 0, y: 0 }),
+      floor: project(item.x + item.size / 2, item.y + item.size / 2, SLAB),
+      size: item.size,
     })),
     labels: result.labels.map(({ roof, ...label }) => ({
       ...label,
