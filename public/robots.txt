@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tuanonta.github.io/petak-site/sitemap-index.xml

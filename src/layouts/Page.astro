@@ -5,9 +5,11 @@ import '../styles/base.css';
 interface Props {
   title: string;
   description: string;
+  /** Whether search engines should list the page. */
+  listed?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, listed = true } = Astro.props;
 const here = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const picture = new URL(`${base}/petak.png`, Astro.site);
@@ -20,9 +22,10 @@ const picture = new URL(`${base}/petak.png`, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={here} />
+    {listed ? <link rel="canonical" href={here} /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#4b2fe3" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="petak" />
     <meta property="og:url" content={here} />
@@ -31,6 +34,10 @@ const picture = new URL(`${base}/petak.png`, Astro.site);
     <meta property="og:image" content={picture} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A company as a city. One old server has failed, and every building that needs it is yellow."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-mono" />
@@ -38,5 +45,8 @@ const picture = new URL(`${base}/petak.png`, Astro.site);
   </head>
   <body>
     <slot />
+    <script>
+      import '../parts/hands';
+    </script>
   </body>
 </html>

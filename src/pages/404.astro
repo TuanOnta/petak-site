@@ -1,0 +1,48 @@
+---
+import { Picture } from '../city/Picture';
+import { compose } from '../city/scene';
+import Page from '../layouts/Page.astro';
+
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const plot = compose(
+  {
+    grounds: [{ id: 'plot', x: 0, y: 0, width: 260, depth: 260, name: ['404'], text: 76 }],
+    lines: [],
+    buildings: [],
+  },
+  { width: 620, height: 620, most: 1.2 },
+);
+---
+
+<Page title="Nothing stands here. petak" description="There is no page at this address." listed={false}>
+  <main>
+    <Picture scene={plot} looks={{ grounds: new Map([['plot', 'nobody' as const]]) }} title="An empty plot of land" />
+    <div class="words">
+      <h1>Nothing stands here</h1>
+      <p class="lead">There is no page at this address, and nobody owns it.</p>
+      <p><a class="button" href={home}>Go to the first page</a></p>
+    </div>
+  </main>
+</Page>
+
+<style>
+  main {
+    display: grid;
+    gap: 36px;
+    justify-items: center;
+    align-content: center;
+    min-height: 100svh;
+    padding: 48px var(--edge);
+    text-align: center;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4.6vw, 5rem);
+  }
+</style>
