@@ -34,9 +34,10 @@ src/parts/      everything that answers to a hand, such as the city at the top
 src/sections/   the sections of the page, from top to bottom
 src/links.ts    every address that leads away from the site
 e2e/            tests in a browser
+scripts/        putting the site online, the picture for links, and asking petak again
 ```
 
-`src/company/answers.json` holds 93 answers of the real `petak impact`: one for every asset of the demo company, and more for texts that people paste. The unit tests compare the page with them. When the rules of petak change, ask it again and replace the file.
+`src/company/answers.json` holds 93 answers of the real `petak impact`: one for every asset of the demo company, and more for texts that people paste. The unit tests compare the page with them. When the rules of petak change, `scripts/answers.mjs` asks it again.
 
 ## Put it online
 
