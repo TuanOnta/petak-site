@@ -47,6 +47,8 @@ test('nothing jumps while the page wakes up', async ({ page }) => {
       for (const entry of list.getEntries()) w.shift += (entry as unknown as { value: number }).value;
     }).observe({ type: 'layout-shift', buffered: true });
   });
+  // Nobody scrolls faster than this after opening a page.
+  await page.waitForTimeout(600);
   await scrollThrough(page);
   expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.05);
 });

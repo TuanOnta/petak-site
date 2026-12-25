@@ -44,6 +44,29 @@ for (const width of [320, 360, 414, 600, 768, 1024, 1100, 1280, 1920, 2560]) {
   });
 }
 
+test('may not ask any other site for anything', async ({ browser, baseURL }) => {
+  // A page of its own, because here the console has to complain.
+  const page = await browser.newPage(baseURL ? { baseURL } : {});
+  await page.goto('./');
+  const answer = await page.evaluate(() =>
+    fetch('https://example.com').then(
+      () => 'let through',
+      () => 'refused',
+    ),
+  );
+  expect(answer).toBe('refused');
+  await page.close();
+});
+
+test('an address without a page says so', async ({ page }) => {
+  const reply = await page.request.get('nothing/here');
+  expect(reply.status()).toBe(404);
+  await page.goto('404.html');
+  await expect(page.getByRole('heading', { name: 'Nothing stands here' })).toBeVisible();
+  await page.getByRole('link', { name: 'Go to the first page' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('When it fails, know who to call.');
+});
+
 test('every link leads somewhere', async ({ page }) => {
   await page.goto('./');
   const links = await page
