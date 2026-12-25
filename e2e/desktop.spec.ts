@@ -61,6 +61,40 @@ test.describe('the city at the top', () => {
     await expect(hero.locator('figure').getByText('kafka-events')).toBeVisible();
   });
 
+  for (const [width, height] of [
+    [1180, 820],
+    [1280, 720],
+    [1440, 900],
+  ] as const) {
+    test(`never covers a label with its answer on ${width} x ${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const hero = section(page, 'When it fails, know who to call.');
+      const choice = await reach(hero.getByLabel('What fails'));
+      const covered = await choice.evaluate(async (select: HTMLSelectElement) => {
+        const found: string[] = [];
+        const sentence = document.createRange();
+        sentence.selectNodeContents(select.closest('p') as Element);
+        for (const { value } of select.options) {
+          select.value = value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          await new Promise((done) => setTimeout(done, 12));
+          const lines = [...sentence.getClientRects()];
+          for (const label of document.querySelectorAll('.hero figure > [data-id], .hero .actions')) {
+            const box = label.getBoundingClientRect();
+            const isHit = lines.some(
+              (line) =>
+                line.left < box.right && box.left < line.right && line.top < box.bottom && box.top < line.bottom,
+            );
+            if (isHit) found.push(`${value} covers ${label.textContent}`);
+          }
+        }
+        return found;
+      });
+      expect(covered).toEqual([]);
+    });
+  }
+
   test('ends in the same colours, however the failure got there', async ({ page }) => {
     const hero = section(page, 'When it fails, know who to call.');
     await page.waitForTimeout(2600);
