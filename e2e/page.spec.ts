@@ -5,7 +5,7 @@ import { expect, scrollThrough, test } from './site';
 
 test('says what petak is, also to machines', async ({ page }) => {
   await page.goto('./');
-  await expect(page).toHaveTitle('petak: when it fails, know who to call');
+  await expect(page).toHaveTitle('petak, a map of your infrastructure that knows who to call');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('When it fails, know who to call.');
   const meta = (name: string) => page.locator(`meta[name="${name}"], meta[property="${name}"]`);
   await expect(meta('description')).toHaveAttribute('content', /self-hosted map of your infrastructure/);

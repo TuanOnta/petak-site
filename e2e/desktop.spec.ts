@@ -57,6 +57,17 @@ test.describe('the city at the top', () => {
   });
 });
 
+test('the Tab key leads past the menu first', async ({ page }) => {
+  const skip = page.getByRole('link', { name: 'Skip to the page' });
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveCSS('clip-path', 'none');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Install petak' }).first()).toBeFocused();
+});
+
 test('96 pods become one building', async ({ page }) => {
   const group = section(page, '96 pods are one building');
   const runs = await reach(group.getByRole('button', { name: 'What runs' }));
