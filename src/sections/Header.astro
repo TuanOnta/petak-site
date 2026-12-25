@@ -2,6 +2,7 @@
 import { REPO } from '../links';
 ---
 
+<a class="skip" href="#content">Skip to the page</a>
 <header>
   <div class="bar">
   <a class="brand" href="#top" aria-label="petak, back to the top">
@@ -27,6 +28,23 @@ import { REPO } from '../links';
 </header>
 
 <style>
+  .skip {
+    position: fixed;
+    z-index: 6;
+    top: 12px;
+    left: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--deep);
+    font-weight: 800;
+    transform: translateY(-100px);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
   /* It stays, so that the way to the code is never far. */
   header {
     position: sticky;

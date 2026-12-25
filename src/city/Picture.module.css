@@ -175,6 +175,10 @@
   }
 }
 
+:global([data-away]) .run {
+  animation-play-state: paused;
+}
+
 @keyframes run {
   to {
     stroke-dashoffset: -16;

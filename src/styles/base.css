@@ -168,6 +168,10 @@ kbd,
   outline-offset: 3px;
 }
 
+main:focus {
+  outline: none;
+}
+
 /* A light sheet on the violet ground, for whatever is read like paper. */
 .light {
   --focus: var(--ground);

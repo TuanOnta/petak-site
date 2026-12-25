@@ -12,6 +12,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // There is one page, so nobody would reuse a style sheet of its own.
+  build: { inlineStylesheets: 'always' },
   integrations: [preact(), sitemap({ filter: (page) => !page.endsWith('/404/') })],
   image: { service: passthroughImageService() },
   markdown: { syntaxHighlight: false },
