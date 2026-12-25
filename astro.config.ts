@@ -14,6 +14,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [preact(), sitemap({ filter: (page) => !page.endsWith('/404/') })],
   image: { service: passthroughImageService() },
+  // Spaces between words and links stay, as in any other HTML.
+  compressHTML: true,
   devToolbar: { enabled: false },
   server: { host: '127.0.0.1' },
   // The fonts ship with the site. It asks nobody else for anything.

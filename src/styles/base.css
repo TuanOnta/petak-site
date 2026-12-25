@@ -1,0 +1,302 @@
+/* The colours of the petak app. Yellow means affected, selected, or the main button. Coral means failed or without an
+   owner. Neither is decoration. */
+:root {
+  --ground: #4b2fe3;
+  --deep: #1c0f70;
+  --mid: #2f1bb0;
+  --slab: #6b52f5;
+  --row-hover: #5d43ee;
+  --outline: #a899f6;
+  --soft: #e4deff;
+
+  --sheet: #f3f0ff;
+  --sheet-muted: #5a4e99;
+  --sheet-head: #ddd5ff;
+  --paper: #ffffff;
+
+  --yellow: #ffe14a;
+  --coral: #ff8a78;
+  --coral-light: #ffb3a6;
+  --coral-deep: #a81d0d;
+  /* The ground of everything that nobody owns. */
+  --nobody: #3d0b2f;
+
+  /* Journeys through the city */
+  --flow-0: #5cf2b8;
+  --flow-1: #ff85cb;
+  --flow-2: #7fdbff;
+  --flow-3: #ffb27a;
+
+  --focus: #ffffff;
+  --muted: var(--soft);
+  --quick: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --edge: clamp(20px, 4.8vw, 72px);
+  --rhythm: clamp(88px, 11vw, 168px);
+}
+
+/* The four colours of a building change together, and only registered colours can change slowly. */
+@property --top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e4dfff;
+}
+
+@property --left {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #afa1f8;
+}
+
+@property --right {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8e7deb;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4b2fe3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 100%;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  scrollbar-color: var(--slab) var(--deep);
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.375rem, 1.35rem + 4.2vw, 4.5rem);
+}
+
+h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--outline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+code,
+pre,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* A light sheet on the violet ground, for whatever is read like paper. */
+.light {
+  --focus: var(--ground);
+  --muted: var(--sheet-muted);
+
+  background: var(--sheet);
+  color: var(--deep);
+}
+
+.lead {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+}
+
+.lead strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.light .lead strong {
+  color: var(--deep);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--deep);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--quick),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button.quiet {
+  border: 2px solid var(--outline);
+  background: none;
+  color: inherit;
+}
+
+.light .button.solid {
+  background: var(--ground);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: #ffffff;
+  }
+
+  .button.quiet:hover {
+    background: var(--row-hover);
+  }
+
+  .light .button.quiet:hover {
+    background: var(--sheet-head);
+  }
+
+  .light .button.solid:hover {
+    background: var(--mid);
+    color: #ffffff;
+  }
+}
+
+/* Only for screen readers. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: nothing may move, whatever a part asks for */
+    animation: none !important;
+    transition: none !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: until here */
+  }
+}
+
+/* Every section is a field of one colour, as wide as the page. */
+.field {
+  padding: var(--rhythm) var(--edge);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.night {
+  /* Labels need another ground here, because theirs is the colour of the night. */
+  --label: #3a24c4;
+
+  background: var(--deep);
+}
+
+/* A code block, with a button that copies it. */
+.code {
+  border-radius: 16px;
+  background: var(--deep);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  line-height: 1.7;
+}

@@ -1,0 +1,118 @@
+---
+import { REPO } from '../links';
+import { City } from '../parts/City';
+---
+
+<section class="hero" aria-labelledby="top">
+  <div class="words">
+    <h1 id="top">When it fails, <br />know who <br />to call.</h1>
+    <p class="lead">
+      petak draws your infrastructure as a city. Pick a building to see everything that needs it, and which teams own
+      that.
+    </p>
+    <p class="actions">
+      <a class="button" href="#install">Install petak</a>
+      <a class="button quiet" href={REPO}>See the code</a>
+    </p>
+  </div>
+  <City client:load />
+  <p class="note">This company does not exist. Pick any building to let it fail.</p>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template: "words" "city" "answer" "note" / minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1720px;
+    overflow-x: clip;
+    margin-inline: auto;
+    padding: clamp(20px, 5vw, 40px) var(--edge) clamp(56px, 8vw, 88px);
+  }
+
+  .words {
+    display: grid;
+    gap: clamp(20px, 2.2vw, 30px);
+    grid-area: words;
+    justify-items: start;
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 14.5vw, 6rem);
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    text-wrap: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .note {
+    grid-area: note;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  /* The city is wider than a phone. What nobody needs at first is cut off on both sides. */
+  .hero :global(figure) {
+    --sign: 12px;
+
+    width: 148%;
+    margin: 0 -24%;
+  }
+
+  @media (min-width: 640px) {
+    .hero :global(figure) {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  /* The city is a diamond, and its corners are free. The heading gets shorter along its edge, the sentence stands
+     below it on the left, and the note on the right. */
+  @media (min-width: 1000px) {
+    .hero {
+      position: relative;
+      grid-template: "words words" 1fr "answer note" auto / 1fr auto;
+      align-items: end;
+      min-height: calc(100svh - 76px);
+      padding-block: clamp(12px, 3.4vh, 44px) clamp(28px, 5vh, 56px);
+    }
+
+    .words {
+      z-index: 1;
+      align-self: start;
+      pointer-events: none;
+    }
+
+    .words > * {
+      pointer-events: auto;
+    }
+
+    h1 {
+      font-size: clamp(4rem, min(6.7vw, 11.4vh), 6.75rem);
+    }
+
+    .lead {
+      max-width: 17em;
+    }
+
+    .hero :global(figure) {
+      --sign: clamp(13px, 1.02vw, 17px);
+
+      position: absolute;
+      top: 47%;
+      right: calc(var(--edge) * 0.35);
+      width: min(70.5vw, 1290px, calc((100svh - 130px) * 1.46));
+      translate: 0 -50%;
+    }
+
+    .note {
+      max-width: 16em;
+      text-align: right;
+    }
+  }
+</style>

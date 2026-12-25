@@ -1,0 +1,67 @@
+.city {
+  grid-area: city;
+}
+
+/* A calm city is seen first, and only then the failure spreads. */
+.first {
+  --wait: 1700ms;
+}
+
+.answer {
+  z-index: 1;
+  grid-area: answer;
+}
+
+.sentence {
+  max-width: 20em;
+  margin-top: 0.7em;
+  font-size: clamp(1.3125rem, min(1.1rem + 0.95vw, 3.7vh), 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  text-wrap: wrap;
+}
+
+.sentence em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+/* The asset is a real control in the middle of the sentence. It is red, because it is what fails. */
+.pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.04em 0.3em 0.08em 0.45em;
+  border-radius: 0.36em;
+  background: var(--coral);
+  color: var(--deep);
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+.pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.pick option,
+.pick optgroup {
+  color: var(--deep);
+}
+
+.pick:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pick:hover {
+    background: #ffffff;
+  }
+}

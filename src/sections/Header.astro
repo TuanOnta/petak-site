@@ -1,0 +1,83 @@
+---
+import { REPO } from '../links';
+---
+
+<header>
+  <div class="bar">
+  <a class="brand" href="#top" aria-label="petak, back to the top">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36">
+      <rect width="24" height="24" rx="5" fill="#1c0f70"></rect>
+      <path
+        d="M12 5l7 3.9l-7 3.9l-7-3.9zM5 10.900v4.600l7 3.900l7-3.900v-4.600"
+        fill="none"
+        stroke="#ffe14a"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        stroke-linecap="round"></path>
+    </svg>
+    petak
+  </a>
+  <nav aria-label="Main">
+    <a class="wide" href="#read">How to read it</a>
+    <a class="wide" href="#ask">What it answers</a>
+    <a href="#install">Install</a>
+    <a href={REPO}>GitHub</a>
+  </nav>
+  </div>
+</header>
+
+<style>
+  /* It stays, so that the way to the code is never far. */
+  header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    background: var(--ground);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1720px;
+    height: 76px;
+    margin-inline: auto;
+    padding-inline: var(--edge);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 1.625rem;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(2px, 1vw, 10px);
+    margin-right: -12px;
+  }
+
+  nav a {
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  @media (max-width: 719px) {
+    .wide {
+      display: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      background: var(--row-hover);
+    }
+  }
+</style>
