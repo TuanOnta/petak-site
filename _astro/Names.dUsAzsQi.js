@@ -1,0 +1,1 @@
+import{t as e}from"./preact.lbME9bd-.js";import{t}from"./jsxRuntime.DWCxXYX3.js";var n=({of:n})=>t(e,{children:n.split(`, `).map((e,n,r)=>t(`span`,{children:[t(`span`,{style:{whiteSpace:`nowrap`},children:[e,n<r.length-1&&`,`]}),` `]},e))});export{n as t};
