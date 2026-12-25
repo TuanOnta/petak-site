@@ -35,6 +35,24 @@ test.describe('the city at the top', () => {
     await expect(hero.getByText('nothing else is affected.')).toBeVisible();
   });
 
+  test('remembers a choice that was faster than its script', async ({ page }) => {
+    let go = () => {};
+    const wait = new Promise<void>((done) => {
+      go = done;
+    });
+    await page.route('**/_astro/City*.js', async (route) => {
+      await wait;
+      await route.continue();
+    });
+    await page.goto('./', { waitUntil: 'commit' });
+    const hero = section(page, 'When it fails, know who to call.');
+    await hero.getByLabel('What fails').selectOption('search-index');
+    await expect(hero.getByText('630 assets')).toBeVisible();
+    go();
+    await expect(hero.getByText('567 assets in 3 teams are affected')).toBeVisible();
+    await expect(hero.getByLabel('What fails')).toHaveValue('search-index');
+  });
+
   test('says what a building is before it fails', async ({ page }) => {
     const hero = section(page, 'When it fails, know who to call.');
     await reach(hero.getByLabel('What fails'));
@@ -251,6 +269,15 @@ test('asks what it cannot see', async ({ page }) => {
     await clues.getByRole('button', { name, exact: true }).click();
   }
   await expect(clues.getByText('petak knows what all seven of them call')).toBeVisible();
+});
+
+test('says so when the browser does not let it copy', async ({ page }) => {
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('not allowed'));
+  });
+  const team = section(page, 'Yellow is affected');
+  await (await reach(team.getByRole('button', { name: 'Copy who to call' }))).click();
+  await expect(team.getByRole('button', { name: 'Could not copy' })).toBeVisible();
 });
 
 test('copies one command at a time', async ({ page }) => {
