@@ -37,7 +37,7 @@ export interface LabelLook {
 }
 
 export interface Looks {
-  readonly grounds?: ReadonlyMap<string, 'chosen' | 'nobody'>;
+  readonly grounds?: ReadonlyMap<string, 'chosen' | 'nobody' | 'plate' | undefined> | undefined;
   readonly buildings?: ReadonlyMap<string, BuildingLook>;
   readonly lines?: ReadonlyMap<string, LineLook>;
   readonly labels?: ReadonlyMap<string, LabelLook>;

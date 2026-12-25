@@ -1,0 +1,436 @@
+.picture {
+  position: relative;
+  width: min(100%, calc(var(--w) * 1px));
+  aspect-ratio: var(--w) / var(--h);
+  margin: 0;
+  container-type: inline-size;
+}
+
+.drawing,
+.stems {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* The four colours of a solid. They are the same as in the app, where yellow always means affected and red always
+   means failed or without an owner. */
+.building {
+  --top: #e4dfff;
+  --left: #afa1f8;
+  --right: #8e7deb;
+  --ink: #4b2fe3;
+
+  transition:
+    --top 200ms ease,
+    --left 200ms ease,
+    --right 200ms ease,
+    --ink 200ms ease,
+    transform 180ms var(--quick);
+}
+
+.building[data-state="affected"] {
+  --top: #ffe96b;
+  --left: #f5bf12;
+  --right: #d29500;
+  --ink: #6b4300;
+}
+
+.building[data-state="failed"] {
+  --top: #ff8a78;
+  --left: #e8422f;
+  --right: #bd2412;
+  --ink: #ffffff;
+}
+
+.building[data-state="faint"] {
+  --top: #7b66f0;
+  --left: #6450d8;
+  --right: #5843c9;
+  --ink: #e4deff;
+}
+
+.ground {
+  --top: #6b52f5;
+  --left: #3720c0;
+  --right: #2a17a0;
+
+  transition:
+    --top 420ms ease,
+    --left 420ms ease,
+    --right 420ms ease;
+}
+
+.ground[data-kind="chosen"] {
+  --top: #9c89ff;
+}
+
+.ground[data-kind="nobody"] {
+  --top: #8f2c6e;
+  --left: #5e1748;
+  --right: #4a1039;
+}
+
+/* A piece of the violet ground, for a city that stands on paper. */
+.ground[data-kind="plate"] {
+  --top: #4b2fe3;
+  --left: #2f1bb0;
+  --right: #1c0f70;
+}
+
+.top {
+  fill: var(--top);
+}
+
+/* A thin line in its own colour closes the gap that browsers leave between two sides. */
+.side,
+.left,
+.right {
+  --face: color-mix(in srgb, var(--left), var(--right) var(--turn));
+
+  fill: var(--face);
+  stroke: var(--face);
+  stroke-width: 0.6;
+}
+
+.left {
+  --turn: 15%;
+}
+
+.right {
+  --turn: 85%;
+}
+
+.ink {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.icon {
+  stroke-width: 2;
+}
+
+.name {
+  fill: #ffffff;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  pointer-events: none;
+}
+
+.wire {
+  stroke: var(--flow);
+}
+
+.line {
+  transition: opacity 200ms ease;
+}
+
+.wire[data-faint] > .line {
+  opacity: 0.22;
+}
+
+.run {
+  stroke: var(--deep);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 13;
+  animation: run 800ms linear infinite;
+}
+
+.wire[data-against] > .run {
+  animation-direction: reverse;
+}
+
+@keyframes run {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/*
+ * What a failure reaches, it reaches one step after the other: the line first, and then whoever calls. Only colours
+ * change, so nobody loses their place on the map.
+ */
+.building[data-step] {
+  animation: hit 220ms ease backwards;
+  animation-delay: calc(var(--wait, 0ms) + var(--step) * var(--beat));
+}
+
+/* Straight from violet to yellow is a muddy brown. Through a pale light, it looks as if a lamp goes on. */
+@keyframes hit {
+  from {
+    --top: #e4dfff;
+    --left: #afa1f8;
+    --right: #8e7deb;
+    --ink: #4b2fe3;
+  }
+
+  45% {
+    --top: #fff5bd;
+    --left: #fff5bd;
+    --right: #fff5bd;
+  }
+}
+
+.spread {
+  stroke-dasharray: 1.01 2;
+  animation: spread calc(var(--beat) * 1.5) linear backwards;
+  animation-delay: calc(var(--wait, 0ms) + var(--step) * var(--beat));
+}
+
+.wire[data-against] > .spread {
+  animation-name: spread-back;
+}
+
+@keyframes spread {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+@keyframes spread-back {
+  from {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+/* Something is done. It hops once, and lands. */
+.building[data-hop] {
+  animation: hop 420ms backwards;
+  animation-delay: calc(var(--step) * 55ms);
+}
+
+@keyframes hop {
+  from {
+    animation-timing-function: var(--quick);
+  }
+
+  45% {
+    transform: translateY(-16px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+}
+
+/* The city builds itself: first the ground, then the buildings from the back to the front, and then the lines. */
+.rise .ground {
+  animation: rise 420ms var(--quick) backwards;
+  animation-delay: calc(var(--turn) * 40ms);
+}
+
+.rise .building {
+  animation: rise 460ms var(--quick) backwards;
+  animation-delay: calc(140ms + var(--turn) * var(--gap));
+}
+
+.rise .building[data-step] {
+  animation:
+    rise 460ms var(--quick) backwards,
+    hit 220ms ease backwards;
+  animation-delay: calc(140ms + var(--turn) * var(--gap)), calc(var(--wait, 0ms) + var(--step) * var(--beat));
+}
+
+.rise :is(.lines, .stems) {
+  animation: appear 400ms ease backwards;
+  animation-delay: calc(260ms + var(--all) * var(--gap));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.building[data-pick] {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .building[data-hot] {
+    transform: translateY(-5px);
+  }
+}
+
+.stems {
+  fill: var(--label, var(--deep));
+  stroke: var(--label, var(--deep));
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.label,
+.tip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.43em;
+  height: 2.2em;
+  padding: 0 0.71em;
+  border-radius: 1.2em;
+  background: var(--label, var(--deep));
+  color: #ffffff;
+  font-size: min(var(--font), var(--fluid));
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.label {
+  transition:
+    transform 140ms var(--quick),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.small {
+  height: 1.75em;
+  padding: 0 0.66em;
+}
+
+button.label:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+button.label::after {
+  /* The label is small on a large map. The place to click is not. */
+  position: absolute;
+  inset: -8px -4px;
+  content: "";
+}
+
+.label[data-look="affected"] {
+  background: var(--yellow);
+  color: var(--deep);
+}
+
+.label[data-look="failed"] {
+  background: #ffffff;
+  color: var(--coral-deep);
+}
+
+.label[data-look="nobody"] {
+  background: var(--coral);
+  color: var(--deep);
+}
+
+.label[data-look="faint"] {
+  background: var(--mid);
+  color: var(--outline);
+}
+
+.label[data-step] {
+  animation: told 220ms ease backwards;
+  animation-delay: calc(var(--wait, 0ms) + var(--step) * var(--beat));
+}
+
+/* The background is grey for a moment on its way. The text changes right there, so it can always be read. */
+@keyframes told {
+  from {
+    background-color: var(--label, var(--deep));
+    color: #ffffff;
+  }
+
+  22% {
+    color: #ffffff;
+  }
+
+  23% {
+    color: var(--deep);
+  }
+
+  45% {
+    background-color: #fff5bd;
+    color: var(--deep);
+  }
+}
+
+.label:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.label:hover,
+  .label[data-hot] {
+    z-index: 1;
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+  }
+}
+
+/* The name of a district stands below its front corner, where there always is room. */
+.sign {
+  margin-top: 0.5em;
+  font-size: var(--sign, clamp(12px, 1.42cqw, 17px));
+  transform: translateX(calc(-50% + var(--aside, 0%)));
+}
+
+.rise .sign {
+  animation: appear 460ms var(--quick) backwards;
+  animation-delay: calc(560ms + var(--turn) * 30ms);
+}
+
+.rise .sign[data-step] {
+  animation:
+    appear 460ms var(--quick) backwards,
+    told 220ms ease backwards;
+  animation-delay: calc(560ms + var(--turn) * 30ms), calc(var(--wait, 0ms) + var(--step) * var(--beat));
+}
+
+/* On a very small city there is only room for the names. */
+@container (max-width: 460px) {
+  .sign {
+    height: 1.8em;
+    padding: 0 0.6em;
+  }
+
+  .sign > :is(.glyph, .count),
+  .sign[data-look="faint"] {
+    display: none;
+  }
+}
+
+/* What would fail when somebody clicks here. */
+.tip {
+  z-index: 2;
+  background: #ffffff;
+  color: var(--deep);
+  font-size: 14px;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.count {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.glyph {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Someone who works with the keyboard wants the answer, not the way there. */
+:global(:root[data-by="keyboard"]) :is(.building, .ground, .label) {
+  transition: none;
+}
+
+:global(:root[data-by="keyboard"]) .picture:not(.rise) :is(.building, .label, .spread) {
+  animation: none;
+}

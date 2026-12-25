@@ -13,6 +13,8 @@ export interface GroundItem {
   readonly y: number;
   readonly width: number;
   readonly depth: number;
+  /** Where it starts. A plate below the districts starts deeper. */
+  readonly z?: number;
   /** The name on the ground, in one or two lines. */
   readonly name?: readonly string[];
   readonly text?: number;
@@ -47,6 +49,8 @@ export interface SignItem {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  /** How far it moves to the side, as a share of its width, such as "-14%". */
+  readonly aside?: string | undefined;
 }
 
 export interface SceneInput {
@@ -63,6 +67,8 @@ export interface Room {
   /** The largest scale. A map with two buildings must not fill the screen. */
   readonly most?: number;
   readonly least?: number;
+  /** How far above the middle of a roof its label stands, in world units. Large roofs need more than small ones. */
+  readonly lift?: number;
 }
 
 export interface Scene {
@@ -87,7 +93,7 @@ export interface Scene {
     readonly roof: Point;
   }[];
   readonly labels: readonly Label[];
-  readonly signs: readonly { readonly id: string; readonly x: number; readonly y: number }[];
+  readonly signs: readonly SignItem[];
   readonly style: LabelStyle;
 }
 
@@ -110,8 +116,8 @@ const extentOf = (input: SceneInput): Extent => {
   };
   for (const ground of input.grounds) {
     for (const corner of box(ground.x, ground.y, ground.width, ground.depth)) {
-      see(project(corner.x, corner.y, SLAB));
-      see(project(corner.x, corner.y, 0));
+      see(project(corner.x, corner.y, (ground.z ?? 0) + SLAB));
+      see(project(corner.x, corner.y, ground.z));
     }
   }
   for (const { x, y, size, height } of input.buildings) {
@@ -168,7 +174,7 @@ export const compose = (input: SceneInput, room: Room): Scene => {
     const bounds = { left: extent.left * zoom - spare, right: extent.right * zoom + spare };
     const wanted = (input.labels ?? []).flatMap(({ building, ...words }) => {
       const roof = roofs.get(building);
-      return roof ? [{ id: building, x: roof.x * zoom, y: roof.y * zoom, ...words }] : [];
+      return roof ? [{ id: building, x: roof.x * zoom, y: (roof.y - (room.lift ?? 0)) * zoom, ...words }] : [];
     });
     return { style, labels: placeLabels(wanted, style, measure, bounds, lettersOf(input, zoom)) };
   };
@@ -204,7 +210,7 @@ export const compose = (input: SceneInput, room: Room): Scene => {
     zoom,
     grounds: input.grounds.map((ground) => ({
       id: ground.id,
-      parts: solid(box(ground.x, ground.y, ground.width, ground.depth), 0, SLAB),
+      parts: solid(box(ground.x, ground.y, ground.width, ground.depth), ground.z ?? 0, SLAB),
       text: ground.text ?? 18,
       name: nameAt(ground).map(({ line, x, y }) => ({ line, transform: flat(x, y, SLAB) })),
     })),
@@ -221,7 +227,7 @@ export const compose = (input: SceneInput, room: Room): Scene => {
       y: label.y - top,
       ...(roof ? { roof: { x: roof.x - left, y: roof.y - top } } : {}),
     })),
-    signs: (input.signs ?? []).map(({ id, x, y }) => ({ id, ...onScreen(project(x, y)) })),
+    signs: (input.signs ?? []).map(({ id, x, y, aside }) => ({ id, aside, ...onScreen(project(x, y)) })),
     style: result.style,
   };
 };
