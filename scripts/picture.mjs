@@ -13,7 +13,12 @@ const file = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.ur
 const server = await serve(PORT);
 const browser = await chromium.launch();
 
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+const page = await browser.newPage({
+  viewport: { width: 1200, height: 630 },
+  reducedMotion: 'reduce',
+  // The page refuses styles that it does not know, and these are only for the picture.
+  bypassCSP: true,
+});
 await page.goto(`http://127.0.0.1:${PORT}/petak-site/`);
 await page.addStyleTag({
   content: `
