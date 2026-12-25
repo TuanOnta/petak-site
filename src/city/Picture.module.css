@@ -326,7 +326,7 @@ button.label::after {
 
 .label[data-look="faint"] {
   background: var(--mid);
-  color: var(--outline);
+  color: #c3b9fb;
 }
 
 .label[data-step] {

@@ -96,8 +96,7 @@ const Tag = ({ look, name, count, withIcon, id, onPick, ...rest }: TagProps) => 
   const inside = (
     <>
       {withIcon && look?.icon && <Glyph d={look.icon} />}
-      <span>{name}</span>
-      {count && <span class={styles.count}>{count}</span>}
+      <span>{name}</span> {count && <span class={styles.count}>{count}</span>}
     </>
   );
   const shared = {
@@ -215,7 +214,8 @@ export const Picture = ({ scene, looks, title, onPick, nameOf, rise = false, chi
         '--gap': `${Math.min(45, Math.round(520 / Math.max(1, scene.buildings.length)))}ms`,
         '--all': scene.buildings.length,
         '--font': `${style.font}px`,
-        '--fluid': `${((style.font / width) * 100).toFixed(3)}cqw`,
+        // A little more than exact, so that a picture in its full size never gets the smaller one by rounding.
+        '--fluid': `${((style.font / width) * 100 + 0.01).toFixed(3)}cqw`,
       }}
     >
       {drawing}

@@ -1,5 +1,6 @@
 .owners {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
 }
 
@@ -21,7 +22,7 @@
 
 .rows li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 10px 14px;
   align-items: center;
   padding: 16px 14px;
@@ -88,7 +89,7 @@
 }
 
 .choose button {
-  min-width: 92px;
+  min-width: 88px;
   height: 46px;
   padding: 0 16px;
   border-radius: 10px;
